@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz App</title>
+</head>
+
+<body>
+
+<h2>JavaScript Quiz</h2>
+
+<p>Time Left: <span id="timer">60</span> seconds</p>
+<p id="warning" style="color:red;"></p>
+
+<form id="quizForm">
+
+<p>1. What does HTML stand for?</p>
+<input type="radio" name="q1" value="a"> Hyper Text Markup Language<br>
+<input type="radio" name="q1" value="b"> High Text Machine Language<br>
+
+<p>2. JavaScript is used for?</p>
+<input type="radio" name="q2" value="a"> Styling<br>
+<input type="radio" name="q2" value="b"> Interactivity<br>
+
+<p>3. CSS is used for?</p>
+<input type="radio" name="q3" value="a"> Styling<br>
+<input type="radio" name="q3" value="b"> Database<br>
+
+<p>4. Which tag for JavaScript?</p>
+<input type="radio" name="q4" value="a"> script<br>
+<input type="radio" name="q4" value="b"> js<br>
+
+<p>5. DOM means?</p>
+<input type="radio" name="q5" value="a"> Document Object Model<br>
+<input type="radio" name="q5" value="b"> Data Object Management<br>
+
+<br>
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+
+let timeLeft = 10;
+
+let timer = setInterval(function(){
+
+    timeLeft--;
+    document.getElementById("timer").innerText = timeLeft;
+
+    if(timeLeft == 5){
+        document.getElementById("warning").innerText = 
+        "Only 5 seconds remaining!";
+    }
+
+    if(timeLeft <= 0){
+        clearInterval(timer);
+        submitQuiz();
+    }
+
+},1000);
+
+
+function submitQuiz(){
+
+clearInterval(timer);
+
+let answers = {
+q1:"a",
+q2:"b",
+q3:"a",
+q4:"a",
+q5:"a"
+};
+
+let score = 0;
+
+for(let q in answers){
+
+let selected = document.querySelector(`input[name="${q}"]:checked`);
+
+if(selected && selected.value == answers[q]){
+score++;
+}
+
+}
+
+document.getElementById("result").innerText = 
+"Your Score: " + score + "/5";
+
+
+let inputs = document.querySelectorAll("input");
+inputs.forEach(i => i.disabled = true);
+
+}
+
+</script>
+
+</body>
+</html>
